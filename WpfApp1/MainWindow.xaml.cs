@@ -19,105 +19,112 @@ namespace WpfApp1
     /// </summary>
     public partial class MainWindow : Window
     {
-            public MainWindow()
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            var asyncTask = GetWeatherDataAsync("marin");
+        }
+        public async Task<Root> GetWeatherDataAsync(string city)
+        {
+            HttpClient httpClient = new HttpClient();
+            HttpResponseMessage response = await httpClient.GetAsync("https://api.openweathermap.org/data/2.5/weather?q=" + city + ",fr&appid=c21a75b667d6f7abb81f118dcf8d4611&units=metric");
+            if (response.IsSuccessStatusCode)
             {
-                InitializeComponent();
-                var asyncTask = GetWeatherDataAsync("marin");
-            }
-            public async Task<Root> GetWeatherDataAsync(string city)
-            {
-                HttpClient httpClient = new HttpClient();
-            HttpResponseMessage response = await httpClient.GetAsync("https://api.openweathermap.org/data/2.5/weather?q="+ city + ",fr&appid=c21a75b667d6f7abb81f118dcf8d4611&units=metric");
-                if (response.IsSuccessStatusCode)
-                {
-                    string jsonResponse = await response.Content.ReadAsStringAsync();
-                    Root weatherData = JsonConvert.DeserializeObject<Root>(jsonResponse);
-                    Main main = weatherData.main;
-                    var temp = main.temp;
-                    TB_temp.Text = "Today : " + temp.ToString() + " °C";
-                    var feels_like = main.feels_like;
-                    TB_feels_like.Text = "Feels like : " + feels_like.ToString() + " °C";
-                    var humidity = main.humidity;
-                    TB_humidity.Text = "Humidity : " + humidity.ToString() + " %";
-                    var weatherDescription = weatherData.weather[0].description;
-                    TB_weatherDescription.Text = "Weather : " + weatherDescription;
-                    var tempmn = main.temp_min;
-                    TB_tempmin.Text = "Min temp : " + tempmn.ToString() + " °C";
-                    var tempmx = main.temp_max;
-                    TB_tempmax.Text = "Max temp : " + tempmx.ToString() + " °C";
+                string jsonResponse = await response.Content.ReadAsStringAsync();
+                Root weatherData = JsonConvert.DeserializeObject<Root>(jsonResponse);
+                Main main = weatherData.main;
+                var name = weatherData.name;
+                TB_city.Text = "City : " + name;
+                var temp = main.temp;
+                TB_temp.Text = "Today : " + temp.ToString() + " °C";
+                var feels_like = main.feels_like;
+                TB_feels_like.Text = "Feels like : " + feels_like.ToString() + " °C";
+                var humidity = main.humidity;
+                TB_humidity.Text = "Humidity : " + humidity.ToString() + " %";
+                var weatherDescription = weatherData.weather[0].description;
+                TB_weatherDescription.Text = "Weather : " + weatherDescription;
+                var tempmn = main.temp_min;
+                TB_tempmin.Text = "Min temp : " + tempmn.ToString() + " °C";
+                var tempmx = main.temp_max;
+                TB_tempmax.Text = "Max temp : " + tempmx.ToString() + " °C";
                 return weatherData;
-                    
+
             }
-                else
-                {
-                    MessageBox.Show("Error fetching weather data.");
-                    return null;
-                }
+            else
+            {
+                MessageBox.Show("Error fetching weather data.");
+                return null;
             }
-
-
-        }
-        public class Clouds
-        {
-            public int all { get; set; }
         }
 
-        public class Coord
-        {
-            public double lon { get; set; }
-            public double lat { get; set; }
-        }
-
-        public class Main
-        {
-            public double temp { get; set; }
-            public double feels_like { get; set; }
-            public double temp_min { get; set; }
-            public double temp_max { get; set; }
-            public int pressure { get; set; }
-            public int humidity { get; set; }
-            public int sea_level { get; set; }
-            public int grnd_level { get; set; }
-        }
-
-        public class Root
-        {
-            public Coord coord { get; set; }
-            public List<Weather> weather { get; set; }
-            public string @base { get; set; }
-            public Main main { get; set; }
-            public int visibility { get; set; }
-            public Wind wind { get; set; }
-            public Clouds clouds { get; set; }
-            public int dt { get; set; }
-            public Sys sys { get; set; }
-            public int timezone { get; set; }
-            public int id { get; set; }
-            public string name { get; set; }
-            public int cod { get; set; }
-        }
-
-        public class Sys
-        {
-            public int type { get; set; }
-            public int id { get; set; }
-            public string country { get; set; }
-            public int sunrise { get; set; }
-            public int sunset { get; set; }
-        }
-
-        public class Weather
-        {
-            public int id { get; set; }
-            public string main { get; set; }
-            public string description { get; set; }
-            public string icon { get; set; }
-        }
-
-        public class Wind
-        {
-            public double speed { get; set; }
-            public int deg { get; set; }
-        }
 
     }
+    public class Clouds
+    {
+        public int all { get; set; }
+    }
+
+    public class Coord
+    {
+        public double lon { get; set; }
+        public double lat { get; set; }
+    }
+
+    public class Main
+    {
+        public double temp { get; set; }
+        public double feels_like { get; set; }
+        public double temp_min { get; set; }
+        public double temp_max { get; set; }
+        public int pressure { get; set; }
+        public int humidity { get; set; }
+        public int sea_level { get; set; }
+        public int grnd_level { get; set; }
+    }
+
+    public class Root
+    {
+        public Coord coord { get; set; }
+        public List<Weather> weather { get; set; }
+        public string @base { get; set; }
+        public Main main { get; set; }
+        public int visibility { get; set; }
+        public Wind wind { get; set; }
+        public Clouds clouds { get; set; }
+        public int dt { get; set; }
+        public Sys sys { get; set; }
+        public int timezone { get; set; }
+        public int id { get; set; }
+        public string name { get; set; }
+        public int cod { get; set; }
+    }
+
+    public class Sys
+    {
+        public int type { get; set; }
+        public int id { get; set; }
+        public string country { get; set; }
+        public int sunrise { get; set; }
+        public int sunset { get; set; }
+    }
+
+    public class Weather
+    {
+        public int id { get; set; }
+        public string main { get; set; }
+        public string description { get; set; }
+        public string icon { get; set; }
+    }
+
+    public class Wind
+    {
+        public double speed { get; set; }
+        public int deg { get; set; }
+    }
+}
+   
+
+        
+    
+

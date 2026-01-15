@@ -21,6 +21,7 @@
         <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#152951"/>
 
         <StackPanel Grid.Column="1" Margin="40,0,0,0" VerticalAlignment="Center">
+            <TextBlock Name="TB_city" Foreground="White" FontSize="25" Text="City "/>
             <TextBlock Name="TB_temp" Foreground="White" FontSize="25" Text="Today "/>
             <TextBlock Name="TB_humidity" Foreground="White" FontSize="25" Text="Partially Cloudy"/>
             <TextBlock Name="TB_weatherDescription" Foreground="White" FontSize="25" Text="Precipitation: "/>
