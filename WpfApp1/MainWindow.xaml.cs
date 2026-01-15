@@ -25,6 +25,7 @@ namespace WpfApp1
 
             var asyncTask = GetWeatherDataAsync("marin");
         }
+      
         public async Task<Root> GetWeatherDataAsync(string city)
         {
             HttpClient httpClient = new HttpClient();
@@ -121,8 +122,10 @@ namespace WpfApp1
     {
         public double speed { get; set; }
         public int deg { get; set; }
-    }
-}
+    } 
+
+   
+    } 
    
 
         
